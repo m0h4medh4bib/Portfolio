@@ -1,688 +1,336 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self';">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed El Habib DABBAS | Portfolio Cybersécurité</title>
-    <style>
-        /* CSS Variables for Premium Dark Theme */
-        :root {
-            --bg-color: #0a192f;
-            --nav-bg: rgba(10, 25, 47, 0.95);
-            --card-bg: #112240;
-            --text-main: #8892b0;
-            --text-heading: #ccd6f6;
-            --accent-color: #64ffda;
-            --accent-hover: rgba(100, 255, 218, 0.1);
-            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-        }
-
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, h4 {
-            color: var(--text-heading);
-            font-weight: 600;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--accent-color);
-            transition: var(--transition);
-        }
-
-        /* Container */
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-heading);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-color);
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            border: 1px solid var(--accent-color);
-            color: var(--accent-color);
-            border-radius: 4px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            background: transparent;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background: var(--accent-hover);
-        }
-
-        .btn-primary {
-            background: var(--accent-color);
-            color: var(--bg-color);
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--accent-color);
-        }
-
-        /* Layout Sections */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-title {
-            display: flex;
-            align-items: center;
-            margin-bottom: 40px;
-            font-size: 2rem;
-        }
-
-        .section-title::after {
-            content: "";
-            display: block;
-            height: 1px;
-            width: 300px;
-            background: #233554;
-            margin-left: 20px;
-        }
-
-        /* Hero Section */
-        #hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 0;
-        }
-
-        #hero h1 {
-            color: var(--accent-color);
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            font-family: monospace;
-        }
-
-        #hero h2 {
-            font-size: 4rem;
-            margin-bottom: 10px;
-        }
-
-        #hero h3 {
-            font-size: 3rem;
-            color: var(--text-main);
-            margin-bottom: 20px;
-        }
-
-        #hero p {
-            max-width: 600px;
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 2px;
-            background: #233554;
-            top: 0;
-            bottom: 0;
-            left: 20px;
-        }
-
-        .timeline-item {
-            padding: 20px 0 30px 60px;
-            position: relative;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            left: 13px;
-            background: var(--bg-color);
-            border: 2px solid var(--accent-color);
-            top: 25px;
-            border-radius: 50%;
-            z-index: 1;
-        }
-
-        .timeline-content {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
-            transition: var(--transition);
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-5px);
-        }
-
-        .timeline-content h4 {
-            color: var(--text-heading);
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-        }
-
-        .timeline-content .date {
-            color: var(--accent-color);
-            font-family: monospace;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            display: inline-block;
-        }
-
-        .timeline-content ul {
-            list-style-type: none;
-        }
-
-        .timeline-content ul li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .timeline-content ul li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-category {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 8px;
-        }
-
-        .skill-category h4 {
-            color: var(--accent-color);
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-tags span {
-            background: rgba(100, 255, 218, 0.1);
-            color: var(--accent-color);
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            font-family: monospace;
-        }
-
-        /* Cards Layout (Education & Certifications) */
-        .grid-layout {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 8px;
-            transition: var(--transition);
-            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
-        .card .meta {
-            color: var(--accent-color);
-            font-family: monospace;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-        }
-
-        /* Contact Section */
-        #contact {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        #contact .section-title {
-            justify-content: center;
-        }
-
-        #contact .section-title::after {
-            display: none;
-        }
-
-        .contact-info {
-            margin: 40px 0;
-        }
-
-        .contact-info p {
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            font-family: monospace;
-            font-size: 0.9rem;
-            border-top: 1px solid #233554;
-        }
-
-        /* Back to top button */
-        #backToTop {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            background: var(--accent-color);
-            color: var(--bg-color);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: var(--transition);
-            z-index: 999;
-        }
-
-        #backToTop:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(100, 255, 218, 0.4);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            #hero h2 { font-size: 2.5rem; }
-            #hero h3 { font-size: 2rem; }
-            .nav-links { display: none; }
-            .section-title::after { width: 100px; }
-            .timeline::after { left: 15px; }
-            .timeline-item { padding-left: 40px; }
-            .timeline-item::after { left: 8px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio professionnel de DABBAS Mohamed El Habib, ingénieur en cybersécurité spécialisé en Blue Team, Red Team et audit de sécurité.">
+  <meta name="theme-color" content="#0b1220">
+  <title>DABBAS Mohamed El Habib | Cybersecurity Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111c2e;
+      --panel2: #152238;
+      --text: #edf3fb;
+      --muted: #a8b7ca;
+      --line: rgba(180, 202, 229, .16);
+      --accent: #50d5c5;
+      --accent2: #77aaff;
+      --shadow: 0 18px 50px rgba(0,0,0,.22);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(80,213,197,.12), transparent 28rem),
+        radial-gradient(circle at 0% 35%, rgba(119,170,255,.10), transparent 25rem),
+        var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,18,32,.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .03em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .92rem; }
+    .hero { padding: 92px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.55fr .8fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.045em; margin: 15px 0 18px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 720px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 999px; font-weight: 750; border: 1px solid var(--line); }
+    .btn.primary { color: #07151b; background: var(--accent); border-color: var(--accent); }
+    .btn.secondary { background: rgba(255,255,255,.035); }
+    .profile-card { padding: 28px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, rgba(21,34,56,.95), rgba(17,28,46,.78)); box-shadow: var(--shadow); }
+    .monogram { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 24px; color: #07151b; font-size: 1.65rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 22px; }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.25rem; }
+    .profile-card p { margin: 0; color: var(--muted); }
+    .quick-facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 22px; }
+    .fact { padding: 13px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 13px; }
+    .fact strong { display: block; color: var(--accent); font-size: 1.25rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 48px 0; scroll-margin-top: 88px; }
+    .section-head { margin-bottom: 24px; }
+    .section-head p { color: var(--accent); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 5px; }
+    h2.section-title { font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.03em; margin: 0; }
+    .section-intro { max-width: 780px; color: var(--muted); margin: 10px 0 0; }
+    .panel { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17,28,46,.78); box-shadow: var(--shadow); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .timeline { display: grid; gap: 18px; }
+    .role { border-left: 2px solid var(--accent); padding: 2px 0 2px 22px; }
+    .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .role h3, .panel h3 { margin: 0; font-size: 1.1rem; }
+    .meta { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .org { color: var(--muted); margin: 2px 0 10px; }
+    ul.clean { margin: 10px 0 0; padding-left: 19px; color: var(--muted); }
+    ul.clean li { margin: 6px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.035); color: #d7e4f3; font-size: .88rem; }
+    .skill-group + .skill-group { margin-top: 22px; }
+    .skill-group h3 { color: var(--accent); font-size: .98rem; margin-bottom: 8px; }
+    .cert-list { columns: 2; column-gap: 32px; }
+    .cert-list li { break-inside: avoid; margin: 0 0 9px; color: var(--muted); }
+    .edu-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .edu-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .edu-year { color: var(--accent); font-weight: 800; font-size: .9rem; }
+    .edu-item strong { display: block; }
+    .edu-item span { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .contact-item { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.035); }
+    .contact-item small { display: block; color: var(--muted); margin-bottom: 5px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; text-align: center; font-size: .9rem; }
+    @media (max-width: 780px) {
+      .hero { padding: 64px 0 44px; }
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .profile-card { max-width: 480px; }
+      nav { gap: 11px; font-size: .82rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cert-list { columns: 1; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      nav { padding-bottom: 3px; }
+      .panel { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Navbar -->
-    <nav>
-        <div class="container">
-            <div class="logo">MD.</div>
-            <ul class="nav-links">
-                <li><a href="#about">À Propos</a></li>
-                <li><a href="#experience">Expérience</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#education">Formation</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#accueil">DABBAS<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#profil">Profil</a>
+      <a href="#experience">Expérience</a>
+      <a href="#competences">Compétences</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <div class="container">
-            <h1>Bonjour, je suis</h1>
-            <h2>Mohamed El Habib DABBAS.</h2>
-            <h3>Spécialiste en Cyber-Sécurité.</h3>
-            <p>
-                Cadre d'étude spécialisé en Cyber-Sécurité avec une double expertise <strong>Red Team</strong> et <strong>Blue Team</strong>. Passionné par l'identification des vulnérabilités, l'administration d'infrastructures de sécurité complexes et la protection proactive des données.
-            </p>
-            <div class="action-buttons">
-                <a href="#contact" class="btn btn-primary">Me Contacter</a>
-                <a href="#" class="btn" onclick="alert('Fonctionnalité de téléchargement prête à être configurée avec votre fichier PDF réel.')">Télécharger CV</a>
-            </div>
+<main>
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Cybersecurity Engineer · Blue Team · Red Team</div>
+        <h1>DABBAS Mohamed<br><span>El Habib</span></h1>
+        <p class="lead">
+          Ingénieur en cybersécurité avec 4 ans d’expérience en sécurité défensive et offensive.
+          Expérience en détection des menaces, réponse aux incidents, tests d’intrusion,
+          analyse des vulnérabilités et audits de sécurité.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#experience">Découvrir mon parcours</a>
+          <a class="btn secondary" href="mailto:dabbasmohamed97@gmail.com">Me contacter</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/dabbas-mohamed-el-habib/" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">À Propos de moi</h2>
-            <p style="max-width: 800px; font-size: 1.1rem; margin-bottom: 20px;">
-                Basé à Alger, je suis un professionnel certifié de la sécurité de l'information avec une solide expérience opérationnelle. Mon approche combine la défense proactive (Blue Team) et l'évaluation offensive (Red Team) pour assurer une sécurité globale.
-            </p>
-            <p style="max-width: 800px; font-size: 1.1rem;">
-                Je conçois, déploie et administre des solutions de sécurité robustes (PAM, FIM, AWAF, EDR) tout en assurant des audits réguliers, le threat hunting et le hardening des systèmes conformément aux standards internationaux de l'industrie.
-            </p>
-        </div>
-    </section>
+  <section id="profil">
+    <div class="container">
+      <div class="section-head"><p>À propos</p><h2 class="section-title">Profil professionnel</h2></div>
+      <div class="panel">
+        <p class="section-intro">
+          Ingénieur en cybersécurité avec 4 ans d’expérience en sécurité défensive et offensive.
+          Deux années d’expérience en Blue Team dans l’administration et l’exploitation de solutions
+          EDR, SWG, SMG et AWAF pour la détection des menaces, la réponse aux incidents et la protection
+          des infrastructures. Actuellement en Red Team, avec une activité centrée sur les tests
+          d’intrusion, l’analyse des vulnérabilités et les audits de sécurité. Expérience dans
+          l’administration des solutions PAM, FIM et SAST/DAST afin d’identifier les faiblesses et
+          renforcer la posture de sécurité des systèmes d’information.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="container">
-            <h2 class="section-title">Expérience Professionnelle</h2>
-            <div class="timeline">
-                
-                <!-- Experience 1 -->
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h4>Spécialiste en Cyber-Sécurité (Red Team)</h4>
-                        <span class="date">2024 – Présent | CNEP-Banque</span>
-                        <ul>
-                            <li>Maîtrise des processus et outils de gestion des vulnérabilités (SAST, DAST).</li>
-                            <li>Administration des solutions PAM (Privileged Access Management) et FIM (File Integrity Monitoring).</li>
-                            <li>Réalisation d'audits de sécurité, évaluation des vulnérabilités d'infrastructure et recommandations.</li>
-                            <li>Hardening des systèmes d'exploitation Windows et Linux selon les standards stricts.</li>
-                            <li>Gestion de la plateforme de sensibilisation (Training and Sensibilisation).</li>
-                        </ul>
-                    </div>
-                </div>
+  <section id="experience">
+    <div class="container">
+      <div class="section-head"><p>Parcours</p><h2 class="section-title">Expérience professionnelle</h2></div>
+      <div class="panel timeline">
+        <article class="role">
+          <div class="role-top"><h3>Spécialiste en Cyber-Sécurité — Red Team</h3><span class="meta">2024 – Aujourd’hui</span></div>
+          <div class="org">CNEP-Banque · Cadre d’étude spécialiste en cyber-sécurité</div>
+          <ul class="clean">
+            <li>Gestion et administration des solutions de sécurité : PAM, FIM, SAST, DAST et gestion des vulnérabilités.</li>
+            <li>Réalisation régulière de tests d’intrusion sur les applications web et les infrastructures réseau.</li>
+            <li>Gestion et administration de la solution de training et de sensibilisation.</li>
+            <li>Réalisation d’analyses de risques et d’audits pour cartographier les vulnérabilités et mettre en œuvre les contrôles de sécurité appropriés.</li>
+            <li>Maîtrise des processus de Hardening des systèmes d’exploitation Windows et Linux selon les standards.</li>
+            <li>Réaliser des analyses de vulnérabilités et assurer le suivi des plans de correction afin de garantir le déploiement rapide des correctifs et de renforcer la résilience des systèmes.</li>
+            <li>Coordination des initiatives de conformité PCI DSS et ISO 27002 en collaboration avec les équipes métiers et techniques afin de garantir la mise en œuvre des exigences de sécurité.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-top"><h3>Spécialiste en Cyber-Sécurité — Blue Team</h3><span class="meta">2022 – 2024</span></div>
+          <div class="org">CNEP-Banque · Cadre d’étude spécialiste en cyber-sécurité</div>
+          <ul class="clean">
+            <li>Gestion et administration des solutions de sécurité tels que Proxy Web Gateway (SWG), Secure Mail Gateway (SMG), Advanced Web Application Firewall (AWAF), Endpoint Detection and Response (EDR), MDM, Advanced DNS Protection et Embedded Security (DAB/GAB).</li>
+            <li>Surveiller les alertes de sécurité à l’aide des solutions de sécurité.</li>
+            <li>Surveillance, détection proactive et qualification des incidents de sécurité tels que Phishing, Malwares et exfiltrations.</li>
+            <li>Analyse des vulnérabilités infrastructurelles et coordination des plans de remédiation technique.</li>
+            <li>Effectué des opérations de Threat Hunting et rédigé des rapports techniques détaillés.</li>
+            <li>Élaboration de plans de projets pour la mise en place de solutions de cyber-sécurité.</li>
+            <li>Conception et déploiement de solutions de défense Blue Team.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-                <!-- Experience 2 -->
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h4>Spécialiste en Cyber-Sécurité (Blue Team)</h4>
-                        <span class="date">2022 – 2024 | CNEP-Banque</span>
-                        <ul>
-                            <li>Administration des plateformes SWG, SMG, AWAF et EDR.</li>
-                            <li>Gestion et intégration de la protection Advanced DNS.</li>
-                            <li>Opérations de Threat Hunting et rédaction de rapports techniques détaillés.</li>
-                            <li>Supervision d'équipes techniques et élaboration de plans de projets cyber.</li>
-                            <li>Conception et déploiement d'architectures de défense Blue Team.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 3 -->
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h4>Enseignant Vacataire</h4>
-                        <span class="date">2022 | INFSP (Institut National de Formation Supérieur paramédicale)</span>
-                        <ul>
-                            <li>Préparation du programme académique et dispensation des cours.</li>
-                            <li>Élaboration et administration d'examens techniques.</li>
-                            <li>Évaluation continue et accompagnement des étudiants.</li>
-                        </ul>
-                    </div>
-                </div>
-
+  <section id="competences">
+    <div class="container">
+      <div class="section-head"><p>Savoir-faire</p><h2 class="section-title">Compétences techniques</h2></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="skill-group">
+            <h3>Solutions de sécurité</h3>
+            <div class="chips">
+              <span class="chip">EDR</span><span class="chip">SWG / ProxySG</span><span class="chip">SMG</span>
+              <span class="chip">AWAF / WAF</span><span class="chip">PAM</span><span class="chip">FIM</span>
+              <span class="chip">SAST / DAST</span><span class="chip">MDM</span><span class="chip">DNS Security</span>
+              <span class="chip">Embedded Security (DAB/GAB)</span>
             </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title">Compétences Techniques</h2>
-            <div class="skills-grid">
-                
-                <div class="skill-category">
-                    <h4>Cyber-Sécurité & Opérations</h4>
-                    <div class="skill-tags">
-                        <span>Vulnerability Management (SAST/DAST)</span>
-                        <span>Threat Hunting</span>
-                        <span>PAM & FIM</span>
-                        <span>EDR & AWAF</span>
-                        <span>SWG & SMG</span>
-                        <span>Hardening (Win/Linux)</span>
-                        <span>Analyse de risques</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h4>Réseaux & Systèmes</h4>
-                    <div class="skill-tags">
-                        <span>Windows Server 2016</span>
-                        <span>Linux</span>
-                        <span>Active Directory</span>
-                        <span>DNS & DHCP</span>
-                        <span>Modèle OSI</span>
-                        <span>Routeurs & Switchs</span>
-                        <span>Firewalls</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h4>Programmation & Bases de données</h4>
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>C++</span>
-                        <span>JavaScript</span>
-                        <span>MySQL</span>
-                    </div>
-                </div>
-
+          </div>
+          <div class="skill-group">
+            <h3>Sécurité offensive et défensive</h3>
+            <div class="chips">
+              <span class="chip">Tests d’intrusion</span><span class="chip">Vulnerability Management</span>
+              <span class="chip">Threat Hunting</span><span class="chip">Incident Detection</span>
+              <span class="chip">Risk Analysis</span><span class="chip">Security Audits</span>
+              <span class="chip">Hardening Windows & Linux</span><span class="chip">PCI DSS</span><span class="chip">ISO 27002</span>
             </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education">
-        <div class="container">
-            <h2 class="section-title">Parcours Universitaire</h2>
-            <div class="grid-layout">
-                
-                <div class="card">
-                    <h4>Master en Système d’Information</h4>
-                    <div class="meta">Option: Systèmes de Télécommunications</div>
-                    <p>Université Dr Taher Moulay - SAIDA</p>
-                    <span style="font-family: monospace; color: var(--text-main); font-size: 0.8rem;">2020</span>
-                </div>
-
-                <div class="card">
-                    <h4>Technicien en Informatique</h4>
-                    <div class="meta">Formation Professionnelle</div>
-                    <p>Centre Chadli Ben Dahman - SAIDA</p>
-                    <span style="font-family: monospace; color: var(--text-main); font-size: 0.8rem;">2019</span>
-                </div>
-
-                <div class="card">
-                    <h4>Licence en Système d’Information</h4>
-                    <div class="meta">Option: Télécommunications</div>
-                    <p>Université Dr Taher Moulay - SAIDA</p>
-                    <span style="font-family: monospace; color: var(--text-main); font-size: 0.8rem;">2018</span>
-                </div>
-
-                <div class="card">
-                    <h4>Baccalauréat en Math Technique</h4>
-                    <div class="meta">Option: Génie Électrique</div>
-                    <p>Lycée Talbi Boutaleb - SAIDA</p>
-                    <span style="font-family: monospace; color: var(--text-main); font-size: 0.8rem;">2015</span>
-                </div>
-
+        <div class="panel">
+          <div class="skill-group">
+            <h3>Systèmes et infrastructures</h3>
+            <div class="chips">
+              <span class="chip">Windows Server</span><span class="chip">Active Directory</span>
+              <span class="chip">GPO</span><span class="chip">Microsoft Exchange</span>
+              <span class="chip">Linux</span><span class="chip">VMware vSphere</span>
+              <span class="chip">Routeurs & Switches</span><span class="chip">Firewalls</span>
             </div>
+          </div>
+          <div class="skill-group">
+            <h3>Domaines de pratique</h3>
+            <div class="chips">
+              <span class="chip">Web Application Security</span><span class="chip">Network Security</span>
+              <span class="chip">Phishing Analysis</span><span class="chip">Malware Detection</span>
+              <span class="chip">Security Awareness</span><span class="chip">Remediation Follow-up</span>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications">
-        <div class="container">
-            <h2 class="section-title">Certifications Internationales</h2>
-            <div class="grid-layout">
-                <div class="card">
-                    <h4>KASPERSKY</h4>
-                    <div class="skill-tags" style="margin-top: 10px;">
-                        <span>Next XDR Expert (2025)</span>
-                        <span>Secure Mail Gateway (2025)</span>
-                        <span>KATA Platform & EDR Expert (2023)</span>
-                        <span>Security Center / Systems Management (2023)</span>
-                        <span>Endpoint Security Encryption (2023)</span>
-                    </div>
-                </div>
+  <section id="certifications">
+    <div class="container">
+      <div class="section-head"><p>Qualifications</p><h2 class="section-title">Certifications</h2></div>
+      <div class="panel">
+        <ul class="clean cert-list">
+          <li>SYMANTEC ProxySG 7.3 with Secure Web Gateway Technical Specialist</li>
+          <li>SYMANTEC Messaging Gateway 10.6 Technical Specialist</li>
+          <li>F5 Application Delivery Fundamentals</li>
+          <li>KASPERSKY KATA Platform & EDR Expert Certified Professional</li>
+          <li>KASPERSKY Secure Mail Gateway Certified Professional</li>
+          <li>KASPERSKY Security Center — Systems Management System Engineer</li>
+          <li>KASPERSKY Endpoint Security Encryption Certified Professional</li>
+          <li>KASPERSKY Security for Microsoft Exchange Server Certified Professional</li>
+          <li>KASPERSKY Endpoint Security and Management Certified Professional</li>
+          <li>FORTINET Certified Fundamentals in Cybersecurity</li>
+          <li>CISCO Certified Network Professional Enterprise: Core Networking</li>
+          <li>JUNIPER Network Certified Security Certificate (JNCIA-SEC)</li>
+          <li>JUNIPER Network Certified Design Certificate (JNCIAD)</li>
+          <li>JUNIPER Network Certified Junos Certificate (JNCIA-JUNOS)</li>
+          <li>JUNIPER Network Certified Cloud Certificate (JNCIA-CLOUD)</li>
+          <li>MICROSOFT Azure Fundamentals</li>
+          <li>ORACLE Cloud Infrastructure Developer 2020 Certified Associate</li>
+          <li>ORACLE Cloud Infrastructure 2019 Certified Cloud Operations Associate</li>
+          <li>ORACLE Cloud Infrastructure 2019 Certified Architect Professional</li>
+          <li>CISCO Certified Network Associate — CCNA Cyber Security</li>
+          <li>CISCO Certified Network Associate (CCNA)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-                <div class="card">
-                    <h4>SYMANTEC & F5</h4>
-                    <div class="skill-tags" style="margin-top: 10px;">
-                        <span>ProxySG 7.3 with SWG (2023)</span>
-                        <span>Messaging Gateway 10.6 (2023)</span>
-                        <span>F5 App Delivery Fundamentals (2023)</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h4>Réseau & Cloud (CISCO, JUNIPER, ORACLE)</h4>
-                    <div class="skill-tags" style="margin-top: 10px;">
-                        <span>CISCO CCNP Enterprise Core (2023)</span>
-                        <span>FORTINET Certified Fundamentals (2023)</span>
-                        <span>JUNIPER JNCIA (SEC, Design, JUNOS, Cloud) (2020)</span>
-                        <span>ORACLE Cloud Infra Architect Prof. (2020)</span>
-                        <span>MICROSOFT Azure Fundamentals (2020)</span>
-                    </div>
-                </div>
-            </div>
-            
-            <h3 style="margin-top: 50px; margin-bottom: 20px; font-size: 1.5rem;">Formations Professionnelles Continues</h3>
-            <div class="grid-layout">
-                 <div class="card" style="padding: 15px;">
-                    <p style="font-size: 0.95rem;">• SOC ANALYST Learning Path (Lets Defend) - 2025</p>
-                    <p style="font-size: 0.95rem;">• Red Teaming, Ethical Hacking & PenTest - 2025</p>
-                    <p style="font-size: 0.95rem;">• Windows Incident Response (Kaspersky) - 2025</p>
-                    <p style="font-size: 0.95rem;">• Fortinet FortiSIEM & FortiSOAR BootCamp - 2024</p>
-                    <p style="font-size: 0.95rem;">• IBM QRadar SIEM BootCamp - 2024</p>
-                </div>
-            </div>
+  <section id="formation">
+    <div class="container two-col">
+      <div>
+        <div class="section-head"><p>Études</p><h2 class="section-title">Formation académique</h2></div>
+        <div class="panel">
+          <div class="edu-item"><div class="edu-year">2020</div><strong>Master en Télécommunications</strong><span>Option Systèmes de Télécommunications · Université Dr Taher Moulay, Saïda</span></div>
+          <div class="edu-item"><div class="edu-year">2018</div><strong>Licence en Télécommunications</strong><span>Option Télécommunications · Université Dr Taher Moulay, Saïda</span></div>
+          <div class="edu-item"><div class="edu-year">2018</div><strong>Technicien en Informatique</strong><span>Centre de Formation Professionnelle Chadli Ben Dahman, Saïda</span></div>
+          <div class="edu-item"><div class="edu-year">2015</div><strong>Baccalauréat en Mathématiques Techniques</strong><span>Option Génie Électrique · Lycée Talbi Boutaleb, Saïda</span></div>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Me Contacter</h2>
-            <p>Ouvert aux nouvelles opportunités professionnelles, collaborations et échanges d'expertise en cybersécurité.</p>
-            
-            <div class="contact-info">
-                <p><strong>Email:</strong> <a href="mailto:dabbasmohamed97@gmail.com">dabbasmohamed97@gmail.com</a></p>
-                <p><strong>Téléphone:</strong> <a href="tel:+213776810031">+213 776 81 00 31</a></p>
-                <p><strong>Adresse:</strong> N08 Quartier DRAA Beni Messous - Alger</p>
-                <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/dabbas-mohamed-el-habib/" target="_blank">dabbas-mohamed-el-habib</a></p>
-            </div>
-            
-            <a href="mailto:dabbasmohamed97@gmail.com" class="btn btn-primary">Envoyer un Message</a>
+      </div>
+      <div>
+        <div class="section-head"><p>Développement</p><h2 class="section-title">Formations professionnelles</h2></div>
+        <div class="panel">
+          <ul class="clean">
+            <li>HTB Certified Penetration Testing Specialist (CPTS) — En cours</li>
+            <li>Sécurité des systèmes d’information et protection des données à caractère personnel (Loi 18-07)</li>
+            <li>Windows Incident Response — xtraining Kaspersky</li>
+            <li>Security Operations and Threat Hunting — xtraining Kaspersky</li>
+            <li>Become a SOC Analyst — Level 1, 2, 3 Path — Cybrary</li>
+            <li>Fortinet FortiSIEM — A Step-by-Step BootCamp — Udemy</li>
+            <li>SOC Analyst Learning Path — LetsDefend</li>
+            <li>Incident Responder Learning Path — LetsDefend</li>
+            <li>Red Teaming, Ethical Hacking, Bug Hunting & Penetration Test — Udemy</li>
+            <li>Formations techniques Symantec, F5 et Cisco mentionnées dans les certifications.</li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>Conçu et développé à partir du CV original.</p>
-        <p>&copy; 2026 Mohamed El Habib DABBAS. Tous droits réservés.</p>
-    </footer>
+  <section id="langues">
+    <div class="container">
+      <div class="section-head"><p>Communication</p><h2 class="section-title">Langues</h2></div>
+      <div class="panel chips">
+        <span class="chip">Arabe — Langue maternelle</span>
+        <span class="chip">Français — Bonne maîtrise</span>
+        <span class="chip">Anglais — Intermédiaire</span>
+      </div>
+    </div>
+  </section>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" title="Retour en haut">&#8593;</button>
+  <section id="contact">
+    <div class="container">
+      <div class="section-head"><p>Échangeons</p><h2 class="section-title">Contact</h2></div>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:dabbasmohamed97@gmail.com"><small>Email</small><strong>dabbasmohamed97@gmail.com</strong></a>
+        <a class="contact-item" href="tel:+213776810031"><small>Téléphone</small><strong>+213 776 81 00 31</strong></a>
+        <a class="contact-item" href="https://www.linkedin.com/in/dabbas-mohamed-el-habib/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Voir mon profil ↗</strong></a>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Scripts -->
-    <script>
-        // Back to Top functionality
-        const backToTopBtn = document.getElementById("backToTop");
-
-        window.onscroll = function() {
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                backToTopBtn.style.display = "flex";
-            } else {
-                backToTopBtn.style.display = "none";
-            }
-        };
-
-        backToTopBtn.addEventListener("click", function() {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    </script>
+<footer>
+  <div class="container">© <span id="year"></span> DABBAS Mohamed El Habib · Portfolio professionnel</div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
